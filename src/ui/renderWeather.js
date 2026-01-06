@@ -2,7 +2,9 @@
 function renderWeather(weather){
 
     const container = document.querySelector(".weather-output");
+    container.innerHTML = "<p>Loading...</p>";
     container.innerHTML = "";
+
 
     const location = document.createElement("h2");
     location.textContent = weather.location;
