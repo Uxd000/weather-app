@@ -6,13 +6,33 @@ import renderWeather from "./ui/renderWeather";
 
 console.log("Weather App starting...");
 
-async function testFunction() {
-    const weatherData = await fetchWeather("dubai");
-    const processed = processWeatherData(weatherData);
 
-    renderWeather(processed);
+document.addEventListener("DOMContentLoaded", () => {
+
+    const form = document.querySelector("#weather-form");
+    const input = document.querySelector("#location-input");
+
+    form.addEventListener("submit", async (event) => { 
+
+
+        event.preventDefault();
+
+        const location=input.value.trim();
+
+        if(!location) return;
+
+        const rawData = await fetchWeather(location);
+
+        const processedData = processWeatherData(rawData);
+
+        renderWeather(processedData);
+
+
+    });
     
+});
 
-}
 
-testFunction();
+
+
+

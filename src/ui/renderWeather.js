@@ -8,10 +8,10 @@ function renderWeather(weather){
     location.textContent = weather.location;
 
     const temp = document.createElement("p");
-    temp.textContent = `Temperature: ${weather.temperature}°C`;
+    temp.textContent = `Temperature: ${weather.temperature}°F`;
 
     const feelsLike = document.createElement("p");
-    feelsLike.textContent = `Feels like: ${weather.feelsLike}°C`;
+    feelsLike.textContent = `Feels like: ${weather.feelsLike}°F`;
 
     const humidity = document.createElement("p");
     humidity.textContent = `Humidity: ${weather.humidity}%`;
